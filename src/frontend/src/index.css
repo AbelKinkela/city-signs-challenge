@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk", sans-serif;
+    --font-body: "Space Grotesk", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+    --radius: 0.375rem;
+
+    --background: 0.12 0 0;
+    --foreground: 0.92 0 0;
+    --card: 0.16 0 0;
+    --card-foreground: 0.92 0 0;
+    --popover: 0.18 0 0;
+    --popover-foreground: 0.92 0 0;
+
+    --primary: 0.65 0.08 265;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.35 0 0;
+    --secondary-foreground: 0.85 0 0;
+    --muted: 0.28 0 0;
+    --muted-foreground: 0.6 0 0;
+
+    --accent: 0.75 0.12 180;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.6 0.2 22;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.22 0 0;
+    --input: 0.22 0 0;
+    --ring: 0.75 0.12 180;
+
+    --chart-1: 0.75 0.15 60;
+    --chart-2: 0.65 0.08 265;
+    --chart-3: 0.75 0.12 180;
+    --chart-4: 0.55 0.18 25;
+    --chart-5: 0.45 0.15 120;
+
+    --sidebar: 0.16 0 0;
+    --sidebar-foreground: 0.92 0 0;
+    --sidebar-primary: 0.65 0.08 265;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.75 0.12 180;
+    --sidebar-accent-foreground: 0.98 0 0;
+    --sidebar-border: 0.22 0 0;
+    --sidebar-ring: 0.75 0.12 180;
+  }
+
+  .dark {
+    --background: 0.12 0 0;
+    --foreground: 0.92 0 0;
+    --card: 0.16 0 0;
+    --card-foreground: 0.92 0 0;
+    --popover: 0.18 0 0;
+    --popover-foreground: 0.92 0 0;
+
+    --primary: 0.65 0.08 265;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.35 0 0;
+    --secondary-foreground: 0.85 0 0;
+    --muted: 0.28 0 0;
+    --muted-foreground: 0.6 0 0;
+
+    --accent: 0.75 0.12 180;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.6 0.2 22;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.22 0 0;
+    --input: 0.22 0 0;
+    --ring: 0.75 0.12 180;
+
+    --chart-1: 0.75 0.15 60;
+    --chart-2: 0.65 0.08 265;
+    --chart-3: 0.75 0.12 180;
+    --chart-4: 0.55 0.18 25;
+    --chart-5: 0.45 0.15 120;
+
+    --sidebar: 0.16 0 0;
+    --sidebar-foreground: 0.92 0 0;
+    --sidebar-primary: 0.65 0.08 265;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.75 0.12 180;
+    --sidebar-accent-foreground: 0.98 0 0;
+    --sidebar-border: 0.22 0 0;
+    --sidebar-ring: 0.75 0.12 180;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    color-scheme: dark;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* HUD overlay card — semi-transparent, sharp border, backdrop blur */
+  .hud-card {
+    background: oklch(0.14 0 0 / 0.82);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid oklch(0.32 0 0 / 0.5);
+    border-radius: var(--radius);
+    box-shadow: 0 0 12px oklch(0.75 0.12 180 / 0.08), inset 0 1px 0
+      oklch(1 0 0 / 0.04);
+  }
+
+  /* HUD text — monospace, high-contrast, tight tracking */
+  .hud-text {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    color: oklch(0.92 0 0);
+  }
+
+  /* Cyan accent for active speedometer values */
+  .hud-accent {
+    color: oklch(0.75 0.12 180);
+    font-family: var(--font-mono);
+    font-weight: 600;
+  }
+
+  /* Subtle label muted text */
+  .hud-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: oklch(0.55 0 0);
+  }
+}

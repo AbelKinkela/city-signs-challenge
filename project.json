@@ -1,0 +1,24 @@
+{
+  "overview": "City Signs Challenge is a 3D browser driving game where you navigate city roads, obey traffic signs, and build your score. Drive through cities of increasing difficulty while following stop signs, speed limits, and turn signs — all with full city environments, ambient audio, and smooth controls.",
+  "features": [
+    "3D driving with physics-based car movement",
+    "Road signs that affect gameplay (stop, speed limit, turn)",
+    "Scoring and combo system with violation tracking",
+    "AI traffic that follows lanes and obeys signs",
+    "Three cities with increasing difficulty and unlock system",
+    "City environments with buildings, trees, and street lights",
+    "Daytime skybox and lighting",
+    "Engine, brake, and ambient city sounds",
+    "Smooth third-person camera"
+  ],
+  "category": "game",
+  "tags": [
+    "driving",
+    "3d",
+    "game",
+    "traffic",
+    "city",
+    "physics"
+  ],
+  "last_updated": "2026-04-16T08:43:53.470Z"
+}
